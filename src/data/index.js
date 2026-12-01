@@ -79,6 +79,34 @@ export const events = [
       'Dr. Juliana Yang, UT Health RGV gastroenterologist who performed the Valley\'s first ' +
       'POEM procedure, is coming to speak with us in person. Time and room coming soon.',
   },
+  {
+    id: 'dr-yang-virtual-2026-12-04',
+    date: '2026-12-04',
+    month: 'DEC',
+    day: '4',
+    weekday: 'Friday',
+    dateLong: 'December 4, 2026',
+    title: 'GI SIG Virtual Meeting with Dr. Juliana Yang',
+    category: 'GUEST SPEAKER',
+    time: '12:00 – 1:00 PM CT',
+    location: 'Virtual on Microsoft Teams',
+    detail: 'Live Q&A · Open to all years',
+    detailIcon: 'speaker',
+    color: 'orange',
+    // Shown as a "Join on Teams" button on the card and used as the calendar
+    // location, so the invite opens the meeting directly.
+    joinUrl: 'https://teams.microsoft.com/meet/2846783988256221?p=4m19U8krcgciEcYhu4',
+    // Same shared check-in form, with this event pre-selected in the URL.
+    checkInUrl:
+      'https://docs.google.com/forms/d/e/1FAIpQLSdU-AaCRxKJkV110LR2cI1cPcDmsaVGv_8HeTFeEFYzYw6cNg/viewform?usp=pp_url&entry.76917494=Dec+4+%E2%80%94+GI+SIG+Virtual+Meeting+with+Dr.+Juliana+Yang',
+    flyer: '/photos/flyer-2026-12-04.png',
+    blurb:
+      'Meet Dr. Juliana Yang, division chief of gastroenterology and hepatology at UT Health RGV, ' +
+      'on Microsoft Teams. Join us live and bring your questions.',
+    // Noon CST (UTC-6) on Dec 4.
+    startUTC: '20261204T180000Z',
+    endUTC: '20261204T190000Z',
+  },
 ]
 
 // The soonest event that has not happened yet, or null once everything is past.
@@ -108,6 +136,11 @@ export function checkInUrlFor(event) {
   return event?.checkInUrl || CHECK_IN_URL
 }
 
+// Calendar location: the Teams link for a virtual event, else the room.
+function locationFor(event) {
+  return event.joinUrl || `${event.location}, UTRGV School of Medicine`
+}
+
 // RFC 5545 escaping: commas, semicolons and backslashes are field separators.
 function icsEscape(text) {
   return String(text).replace(/([\\,;])/g, '\\$1').replace(/\n/g, '\\n')
@@ -129,7 +162,7 @@ export function icsFor(event) {
     `DTSTART:${event.startUTC}`,
     `DTEND:${event.endUTC}`,
     `SUMMARY:${icsEscape(`${event.title} — GI SIG`)}`,
-    `LOCATION:${icsEscape(`${event.location}, UTRGV School of Medicine`)}`,
+    `LOCATION:${icsEscape(locationFor(event))}`,
     `DESCRIPTION:${icsEscape(event.blurb || '')}`,
     'BEGIN:VALARM',
     'TRIGGER:-PT30M',
@@ -147,7 +180,7 @@ export function calendarUrlFor(event) {
     action: 'TEMPLATE',
     text: `${event.title} — GI SIG`,
     dates: `${event.startUTC}/${event.endUTC}`,
-    location: `${event.location}, UTRGV School of Medicine`,
+    location: locationFor(event),
     details: event.blurb || '',
   })
   return `https://calendar.google.com/calendar/render?${params}`
