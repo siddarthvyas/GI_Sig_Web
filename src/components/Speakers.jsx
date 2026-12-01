@@ -3,7 +3,7 @@ import { useState } from 'react'
 const speakers = [
   {
     name: 'Juliana Yang, MD, FASGE, AGAF',
-    title: 'Gastroenterologist',
+    title: 'Division Chief, Gastroenterology & Hepatology',
     affiliation: 'UT Health RGV',
     initials: 'JY',
     photo: '/photos/juliana-yang.jpg',

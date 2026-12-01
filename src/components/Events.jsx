@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { events, sigs } from '../data'
+import { upcomingEvents, sigs } from '../data'
 import CheckInModal from './CheckInModal'
 import SigChips from './SigChips'
 import AddToCalendar from './AddToCalendar'
@@ -98,6 +98,16 @@ function EventCard({ event, onCheckIn, onViewFlyer, featured = false }) {
           )}
 
           <div className={`flex flex-col gap-3 mt-auto pt-4 ${featured ? '' : 'hidden'}`}>
+            {event.joinUrl && (
+              <a
+                href={event.joinUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="w-full btn-primary text-sm text-center"
+              >
+                Join on Microsoft Teams
+              </a>
+            )}
             {!event.tentative && (
               <button
                 onClick={() => onCheckIn(event)}
@@ -119,6 +129,16 @@ function EventCard({ event, onCheckIn, onViewFlyer, featured = false }) {
 
         {!featured && !event.tentative && (
           <div className="px-5 pb-5 flex flex-col gap-3">
+            {event.joinUrl && (
+              <a
+                href={event.joinUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="w-full btn-primary text-sm text-center"
+              >
+                Join on Microsoft Teams
+              </a>
+            )}
             {!event.tentative && (
               <button
                 onClick={() => onCheckIn(event)}
@@ -164,6 +184,8 @@ function ComingSoonCard() {
 }
 
 export default function Events() {
+  // Only events that have not happened yet; past ones drop off by date.
+  const events = upcomingEvents()
   const [activeEvent, setActiveEvent] = useState(null)
   const [flyerEvent, setFlyerEvent] = useState(null)
 
