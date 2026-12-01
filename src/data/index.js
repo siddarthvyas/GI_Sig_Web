@@ -89,8 +89,8 @@ export const events = [
     title: 'GI SIG Meeting with Dr. Juliana Yang',
     category: 'GUEST SPEAKER',
     time: '12:00 – 1:00 PM CT',
-    location: 'EMEBL Grill, UTRGV Edinburg + live on Microsoft Teams',
-    detail: 'Live Q&A · Open to all years',
+    location: 'Watch party at the EMEBL Grill, UTRGV Edinburg, or join on Microsoft Teams',
+    detail: 'Virtual guest speaker · Live Q&A · Open to all years',
     detailIcon: 'speaker',
     color: 'orange',
     // Shown as a "Join on Teams" button on the card and used as the calendar
@@ -101,8 +101,8 @@ export const events = [
       'https://docs.google.com/forms/d/e/1FAIpQLSdU-AaCRxKJkV110LR2cI1cPcDmsaVGv_8HeTFeEFYzYw6cNg/viewform?usp=pp_url&entry.76917494=Dec+4+%E2%80%94+GI+SIG+Virtual+Meeting+with+Dr.+Juliana+Yang',
     flyer: '/photos/flyer-2026-12-04.png',
     blurb:
-      'Meet Dr. Juliana Yang, division chief of gastroenterology and hepatology at UT Health RGV, ' +
-      'in person at the EMEBL Grill (UTRGV Edinburg) or live on Microsoft Teams. Bring your questions.',
+      'Dr. Juliana Yang, division chief of gastroenterology and hepatology at UT Health RGV, presents live on Microsoft Teams. ' +
+      'Watch together with GI SIG at the EMEBL Grill (UTRGV Edinburg) or join on Teams from anywhere. Bring your questions.',
     // Noon CST (UTC-6) on Dec 4.
     startUTC: '20261204T180000Z',
     endUTC: '20261204T190000Z',
