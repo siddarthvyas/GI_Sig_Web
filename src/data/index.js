@@ -80,16 +80,16 @@ export const events = [
       'POEM procedure, is coming to speak with us in person. Time and room coming soon.',
   },
   {
-    id: 'dr-yang-virtual-2026-12-04',
+    id: 'dr-yang-hybrid-2026-12-04',
     date: '2026-12-04',
     month: 'DEC',
     day: '4',
     weekday: 'Friday',
     dateLong: 'December 4, 2026',
-    title: 'GI SIG Virtual Meeting with Dr. Juliana Yang',
+    title: 'GI SIG Meeting with Dr. Juliana Yang',
     category: 'GUEST SPEAKER',
     time: '12:00 – 1:00 PM CT',
-    location: 'Virtual on Microsoft Teams',
+    location: 'EMEBL Grill, UTRGV Edinburg + live on Microsoft Teams',
     detail: 'Live Q&A · Open to all years',
     detailIcon: 'speaker',
     color: 'orange',
@@ -102,7 +102,7 @@ export const events = [
     flyer: '/photos/flyer-2026-12-04.png',
     blurb:
       'Meet Dr. Juliana Yang, division chief of gastroenterology and hepatology at UT Health RGV, ' +
-      'on Microsoft Teams. Join us live and bring your questions.',
+      'in person at the EMEBL Grill (UTRGV Edinburg) or live on Microsoft Teams. Bring your questions.',
     // Noon CST (UTC-6) on Dec 4.
     startUTC: '20261204T180000Z',
     endUTC: '20261204T190000Z',
@@ -136,9 +136,9 @@ export function checkInUrlFor(event) {
   return event?.checkInUrl || CHECK_IN_URL
 }
 
-// Calendar location: the Teams link for a virtual event, else the room.
+// Calendar location: the place, plus the Teams link when the event has one.
 function locationFor(event) {
-  return event.joinUrl || `${event.location}, UTRGV School of Medicine`
+  return event.joinUrl ? `${event.location} | Teams: ${event.joinUrl}` : `${event.location}, UTRGV School of Medicine`
 }
 
 // RFC 5545 escaping: commas, semicolons and backslashes are field separators.
