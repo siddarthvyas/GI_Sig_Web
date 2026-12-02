@@ -231,7 +231,7 @@ export const boardMembers = [
     initials: 'SG',
     name: 'Sergio Gonzales',
     role: 'COMMUNITY OUTREACH COORDINATOR',
-    year: 'MS2 · Class of 2028',
+    year: 'MS2 · Class of 2029',
     color: 'orange',
     photo: '/photos/Sergio.jpg',
   },
