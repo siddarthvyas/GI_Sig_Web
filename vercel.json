@@ -1,3 +1,20 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/join",
+      "destination": "https://teams.microsoft.com/meet/2846783988256221?p=4m19U8krcgciEcYhu4",
+      "permanent": false
+    },
+    {
+      "source": "/checkin",
+      "destination": "https://docs.google.com/forms/d/e/1FAIpQLSdU-AaCRxKJkV110LR2cI1cPcDmsaVGv_8HeTFeEFYzYw6cNg/viewform?usp=pp_url&entry.76917494=Dec+4+%E2%80%94+GI+SIG+Virtual+Meeting+with+Dr.+Juliana+Yang",
+      "permanent": false
+    }
+  ]
 }
