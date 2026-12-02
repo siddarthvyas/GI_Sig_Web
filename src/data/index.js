@@ -247,6 +247,21 @@ export const boardMembers = [
 // ---------------------------------------------------------------------------
 export const news = [
   {
+    id: 'epic-cosmos-datathon-glp1-2026-10',
+    date: '2026-10-31',
+    dateLong: 'October 2026',
+    source: 'UTRGV School of Medicine on LinkedIn',
+    tag: 'Research award',
+    title: 'UTRGV resident team wins first place at the 2026 Epic Cosmos Datathon',
+    summary:
+      'Dr. Ridwan Lawal, a third-year UTRGV-Knapp internal medicine resident, was part of the ' +
+      'team that won first place in Houston for a study of nutritional deficiencies after GLP-1 ' +
+      'medications versus bariatric surgery: deficiencies followed 64.4% of bariatric surgeries ' +
+      'and 43.3% of GLP-1 starts.',
+    note: 'Mentored by Dr. Juliana Yang, our Dec 4 guest speaker.',
+    url: 'https://lnkd.in/p/g5S3HDMn',
+  },
+  {
     id: 'poem-first-in-valley-2026-08',
     date: '2026-08-12',
     dateLong: 'August 12, 2026',
